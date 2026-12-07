@@ -1403,7 +1403,6 @@
         const badgeInfo = typeBadgeMap[stop.type] || typeBadgeMap.spot;
         const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(stop.map)}`;
         const isExpanded = Boolean(expandedStops[`${currentDay}_${idx}`]);
-        const isConfirmed = stop.status === '已確認' || stop.status === '已預約';
 
         return `
           <div class="flex items-stretch gap-2">
@@ -1414,7 +1413,7 @@
               ${idx < data.stops.length - 1 ? `<div class="flex-1 w-px border-l-2 border-dotted border-sand my-1"></div>` : ''}
             </div>
 
-            <div class="flex-1 min-w-0 bg-cream border-2 ${stop.highlight ? 'border-terracotta/80' : isConfirmed ? 'border-[#9AC49A]' : 'border-sand'} rounded-2xl shadow-sm overflow-hidden">
+            <div class="flex-1 min-w-0 bg-cream border-2 ${stop.highlight ? 'border-terracotta/80' : 'border-sand'} rounded-2xl shadow-sm overflow-hidden">
               <div class="p-2.5 flex items-center justify-between gap-2">
                 <button type="button" onclick="toggleSingleStopExpand(${idx})" class="flex items-center gap-2.5 flex-1 min-w-0 text-left">
                   <span class="px-2 py-1.5 rounded-xl bg-[#FDF0C2] text-indigoInk font-bold text-xs flex-shrink-0 text-center min-w-[46px]">
@@ -1426,10 +1425,7 @@
                   </div>
                 </button>
 
-                <button type="button" onclick="toggleSingleStopExpand(${idx})" class="flex items-center gap-1 flex-shrink-0">
-                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-md ${isConfirmed ? 'bg-[#E5F6E5] text-[#2F7A2F]' : 'bg-[#FFF3D6] text-[#B07D12]'}">
-                    ${stop.status || '待確認'}
-                  </span>
+                <button type="button" onclick="toggleSingleStopExpand(${idx})" class="flex items-center flex-shrink-0 pl-1" aria-label="展開或收合站點詳情">
                   <i class="fa-solid ${isExpanded ? 'fa-chevron-up' : 'fa-chevron-down'} text-xs text-gray-400"></i>
                 </button>
               </div>
@@ -1462,12 +1458,6 @@
                 </div>
               ` : ''}
             </div>
-
-            <a href="${mapUrl}" target="_blank" rel="noopener"
-              class="w-12 flex-shrink-0 bg-cream border-2 border-sand rounded-2xl flex flex-col items-center justify-center gap-0.5 text-indigoInk hover:border-matcha active:scale-95">
-              <i class="fa-solid fa-location-dot text-terracotta text-sm"></i>
-              <span class="text-[11px] font-bold">導航</span>
-            </a>
           </div>
         `;
       }).join('');
